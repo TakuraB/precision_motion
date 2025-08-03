@@ -1,0 +1,935 @@
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndustrialMotion - Bearings & Gearbox Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #3182ce;
+            --light: #e2e8f0;
+            --dark: #1a202c;
+            --success: #38a169;
+            --warning: #d69e2e;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(26, 54, 93, 0.95);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section with Animations */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .cta-button:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Animated Components */
+        .animation-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .bearing {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 8px solid rgba(255,255,255,0.2);
+            border-top: 8px solid var(--accent);
+            animation: rotate 4s linear infinite;
+        }
+
+        .bearing::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .gear {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            animation: rotate 6s linear infinite reverse;
+        }
+
+        .gear svg {
+            width: 100%;
+            height: 100%;
+            fill: rgba(255,255,255,0.15);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--dark);
+            margin-top: 0.5rem;
+        }
+
+        /* Products Section */
+        .products {
+            background: white;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            height: 200px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image svg {
+            width: 80%;
+            height: 80%;
+            fill: var(--accent);
+            animation: rotate 10s linear infinite;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .product-info p {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .product-specs {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .product-specs li {
+            padding: 0.3rem 0;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+
+        .product-specs li i {
+            color: var(--success);
+            margin-right: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--light);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+
+        .contact-info {
+            padding: 2rem 0;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-right: 1rem;
+            width: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-cogs"></i>
+                IndustrialMotion
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="animation-container">
+            <!-- Animated Bearings -->
+            <div class="bearing" style="top: 10%; left: 10%;"></div>
+            <div class="bearing" style="top: 70%; left: 80%; animation-duration: 6s;"></div>
+            <div class="bearing" style="top: 40%; left: 5%; animation-duration: 8s;"></div>
+            
+            <!-- Animated Gears -->
+            <div class="gear" style="top: 20%; right: 15%; animation-duration: 10s;">
+                <svg viewBox="0 0 100 100">
+                    <path d="M50,15 L55,25 L65,20 L70,30 L80,25 L85,35 L95,30 L95,40 L85,45 L90,55 L80,60 L85,70 L75,75 L70,85 L60,80 L55,90 L50,85 L45,90 L40,80 L30,85 L25,75 L15,70 L20,60 L10,55 L15,45 L5,40 L5,30 L15,35 L20,25 L30,30 L35,20 L45,25 Z"/>
+                    <circle cx="50" cy="50" r="20"/>
+                </svg>
+            </div>
+            <div class="gear" style="bottom: 20%; left: 20%; animation-duration: 12s;">
+                <svg viewBox="0 0 100 100">
+                    <path d="M50,15 L55,25 L65,20 L70,30 L80,25 L85,35 L95,30 L95,40 L85,45 L90,55 L80,60 L85,70 L75,75 L70,85 L60,80 L55,90 L50,85 L45,90 L40,80 L30,85 L25,75 L15,70 L20,60 L10,55 L15,45 L5,40 L5,30 L15,35 L20,25 L30,30 L35,20 L45,25 Z"/>
+                    <circle cx="50" cy="50" r="20"/>
+                </svg>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1>Precision Industrial Components</h1>
+            <p>Your trusted source for high-quality bearings, gearboxes, and power transmission solutions</p>
+            <a href="#products" class="cta-button">Explore Our Products</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About IndustrialMotion</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Leading Supplier of Industrial Components</h2>
+                    <p>With over 25 years of experience, IndustrialMotion has become the preferred partner for industries requiring reliable power transmission solutions. We specialize in sourcing and supplying premium bearings, gearboxes, and related components from world-renowned manufacturers.</p>
+                    <p>Our commitment to quality, competitive pricing, and exceptional customer service has made us a trusted name in the industrial sector. We serve clients across manufacturing, automotive, aerospace, and heavy industries.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="stat-number">5000+</div>
+                            <div class="stat-label">Products Sourced</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label">Customer Satisfaction</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Technical Support</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">50+</div>
+                            <div class="stat-label">Partner Brands</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://picsum.photos/seed/industrial/600/400" alt="Industrial Facility" style="width: 100%; border-radius: 15px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Our Product Range</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#3182ce" stroke-width="5"/>
+                            <circle cx="50" cy="50" r="25" fill="none" stroke="#3182ce" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="10" fill="#3182ce"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Ball Bearings</h3>
+                        <p>High-precision ball bearings for various industrial applications. Available in multiple sizes and configurations.</p>
+                        <ul class="product-specs">
+                            <li><i class="fas fa-check"></i> Deep groove design</li>
+                            <li><i class="fas fa-check"></i> Stainless steel options</li>
+                            <li><i class="fas fa-check"></i> High load capacity</li>
+                            <li><i class="fas fa-check"></i> Low noise operation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 100 100">
+                            <path d="M50,10 L60,20 L70,15 L80,25 L90,20 L90,30 L80,40 L85,50 L80,60 L90,70 L90,80 L80,75 L70,85 L60,80 L50,90 L40,80 L30,85 L20,75 L10,80 L10,70 L20,60 L15,50 L20,40 L10,30 L10,20 L20,25 L30,15 L40,20 Z" fill="#3182ce"/>
+                            <circle cx="50" cy="50" r="15" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Industrial Gearboxes</h3>
+                        <p>Robust gearboxes designed for heavy-duty industrial machinery and power transmission systems.</p>
+                        <ul class="product-specs">
+                            <li><i class="fas fa-check"></i> Helical & bevel designs</li>
+                            <li><i class="fas fa-check"></i> High torque capacity</li>
+                            <li><i class="fas fa-check"></i> Sealed for life</li>
+                            <li><i class="fas fa-check"></i> Multiple ratio options</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="20" y="30" width="60" height="40" rx="5" fill="#3182ce"/>
+                            <circle cx="35" cy="50" r="8" fill="white"/>
+                            <circle cx="65" cy="50" r="8" fill="white"/>
+                            <line x1="35" y1="50" x2="65" y2="50" stroke="white" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Linear Motion Systems</h3>
+                        <p>Precision linear bearings and guides for smooth, accurate linear motion in automation systems.</p>
+                        <ul class="product-specs">
+                            <li><i class="fas fa-check"></i> Ball & roller types</li>
+                            <li><i class="fas fa-check"></i> High rigidity</li>
+                            <li><i class="fas fa-check"></i> Low friction</li>
+                            <li><i class="fas fa-check"></i> Corrosion resistant</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 100 100">
+                            <path d="M20,50 Q50,20 80,50 Q50,80 20,50" fill="#3182ce"/>
+                            <circle cx="50" cy="50" r="15" fill="white"/>
+                            <circle cx="50" cy="50" r="8" fill="#3182ce"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Roller Bearings</h3>
+                        <p>Heavy-duty roller bearings for applications requiring high load capacity and shock resistance.</p>
+                        <ul class="product-specs">
+                            <li><i class="fas fa-check"></i> Cylindrical & tapered</li>
+                            <li><i class="fas fa-check"></i> Self-aligning options</li>
+                            <li><i class="fas fa-check"></i> Extreme load capacity</li>
+                            <li><i class="fas fa-check"></i> Long service life</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 100 100">
+                            <rect x="10" y="40" width="80" height="20" fill="#3182ce"/>
+                            <rect x="30" y="20" width="40" height="60" fill="#3182ce"/>
+                            <circle cx="50" cy="50" r="12" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Shaft Couplings</h3>
+                        <p>Flexible and rigid couplings for connecting shafts in power transmission systems.</p>
+                        <ul class="product-specs">
+                            <li><i class="fas fa-check"></i> Flexible & rigid types</li>
+                            <li><i class="fas fa-check"></i> High misalignment</li>
+                            <li><i class="fas fa-check"></i> Zero backlash</li>
+                            <li><i class="fas fa-check"></i> Easy maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <svg viewBox="0 0 100 100">
+                            <polygon points="50,10 70,40 90,40 70,60 80,90 50,70 20,90 30,60 10,40 30,40" fill="#3182ce"/>
+                            <circle cx="50" cy="50" r="15" fill="white"/>
+                        </svg>
+                    </div>
+                    <div class="product-info">
+                        <h3>Specialty Components</h3>
+                        <p>Custom and specialty industrial components for unique applications and requirements.</p>
+                        <ul class="product-specs">
+                            <li><i class="fas fa-check"></i> Custom designs</li>
+                            <li><i class="fas fa-check"></i> Engineering support</li>
+                            <li><i class="fas fa-check"></i> Rapid prototyping</li>
+                            <li><i class="fas fa-check"></i> Application specific</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Component Sourcing</h3>
+                    <p>We source high-quality industrial components from trusted manufacturers worldwide, ensuring authenticity and reliability.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Quality Assurance</h3>
+                    <p>Rigorous quality control processes and testing to guarantee all components meet industry standards.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Efficient logistics network ensuring timely delivery of components to your location, minimizing downtime.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Technical Support</h3>
+                    <p>Expert technical assistance for product selection, installation guidance, and troubleshooting.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h3>Inventory Management</h3>
+                    <p>Comprehensive inventory solutions to help you maintain optimal stock levels and reduce carrying costs.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Custom Solutions</h3>
+                    <p>Tailored solutions for unique requirements, including custom component design and modification.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company</label>
+                            <input type="text" id="company" name="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Headquarters</strong><br>
+                            123 Industrial Park Drive<br>
+                            Manufacturing City, MC 12345
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <strong>Phone</strong><br>
+                            +1 (555) 123-4567
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Email</strong><br>
+                            info@industrialmotion.com
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <strong>Business Hours</strong><br>
+                            Monday - Friday: 8:00 AM - 6:00 PM<br>
+                            Saturday: 9:00 AM - 1:00 PM
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 IndustrialMotion. All rights reserved. | Your trusted partner for industrial components.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i> Message sent successfully!
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show toast notification
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            
+            // Reset form
+            this.reset();
+            
+            // Hide toast after 3 seconds
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(26, 54, 93, 0.98)';
+            } else {
+                header.style.background = 'rgba(26, 54, 93, 0.95)';
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(20px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Dynamic bearing animation speed based on scroll
+        let lastScrollY = 0;
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const bearings = document.querySelectorAll('.bearing');
+            
+            bearings.forEach((bearing, index) => {
+                const speed = 4 + (scrollY / 100) + (index * 2);
+                bearing.style.animationDuration = `${speed}s`;
+            });
+        });
+    </script>
+</body>
