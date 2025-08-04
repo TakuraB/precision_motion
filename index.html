@@ -1,8 +1,9 @@
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Precision Motion - Bearings, Gearboxes & Industrial Components</title>
+    <title>Precision Motion - Premium Bearings, Power Transmission & Industrial Components</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         * {
@@ -20,6 +21,10 @@
             --success: #38a169;
             --warning: #d69e2e;
             --red: #e53e3e;
+            --orange: #dd6b20;
+            --purple: #805ad5;
+            --teal: #319795;
+            --gold: #d4a574;
         }
 
         body {
@@ -42,7 +47,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 0 2rem;
         }
@@ -128,18 +133,18 @@
             text-align: center;
             color: white;
             z-index: 2;
-            max-width: 800px;
+            max-width: 900px;
             padding: 0 2rem;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 4rem;
             margin-bottom: 1rem;
             animation: fadeInUp 1s ease-out;
         }
 
         .hero p {
-            font-size: 1.3rem;
+            font-size: 1.4rem;
             margin-bottom: 2rem;
             animation: fadeInUp 1s ease-out 0.3s both;
         }
@@ -214,7 +219,7 @@
 
         .category-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
             margin-bottom: 4rem;
         }
@@ -226,6 +231,18 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
             transition: all 0.3s;
             cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
         }
 
         .category-card:hover {
@@ -249,6 +266,23 @@
         .category-card p {
             color: var(--dark);
             margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .category-brands {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .brand-tag {
+            background: var(--light);
+            color: var(--primary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
         }
 
         .view-products-btn {
@@ -280,7 +314,7 @@
 
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 1.5rem;
             margin-top: 2rem;
         }
@@ -290,11 +324,13 @@
             border-radius: 10px;
             padding: 1.5rem;
             transition: all 0.3s;
+            position: relative;
         }
 
         .product-card:hover {
             border-color: var(--accent);
             box-shadow: 0 5px 15px rgba(49, 130, 206, 0.1);
+            transform: translateY(-2px);
         }
 
         .manufacturer-badge {
@@ -306,6 +342,18 @@
             font-weight: bold;
             display: inline-block;
             margin-bottom: 0.5rem;
+        }
+
+        .exclusive-badge {
+            background: var(--gold);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            margin-left: 0.5rem;
         }
 
         .product-code {
@@ -708,6 +756,77 @@
         .toast.error {
             background: var(--red);
         }
+
+        /* Product Type Filters */
+        .filter-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            background: var(--light);
+            border: 2px solid transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .filter-tab.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .filter-tab:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Featured Brands Section */
+        .featured-brands {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .brand-item {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--light);
+            transition: all 0.3s;
+        }
+
+        .brand-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .brand-logo {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .brand-name {
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
@@ -721,6 +840,7 @@
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#products">Products</a></li>
+                <li><a href="#brands">Brands</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li class="cart-icon" onclick="toggleCart()">
@@ -753,7 +873,7 @@
         </div>
         <div class="hero-content">
             <h1>Precision Motion</h1>
-            <p>South Africa's Premier Supplier of Premium Bearings, Gearboxes & Industrial Components</p>
+            <p>South Africa's Premier Supplier of Premium Bearings, Power Transmission & Industrial Components</p>
             <a href="#products" class="cta-button">Explore Our Products</a>
         </div>
     </section>
@@ -762,13 +882,141 @@
     <div class="main-content">
         <div class="container">
             <div class="category-grid">
-                <!-- Bearings Category -->
-                <div class="category-card" onclick="toggleProducts('bearings')">
+                <!-- Ball Bearings Category -->
+                <div class="category-card" onclick="toggleProducts('ballbearings')">
+                    <div class="category-icon">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <h2>Ball Bearings</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">SKF</span>
+                        <span class="brand-tag">FAG</span>
+                        <span class="brand-tag">NSK</span>
+                        <span class="brand-tag">TIMKEN</span>
+                    </div>
+                    <p>Comprehensive range of ball bearings including deep groove, angular contact, self-aligning, thrust, and thin section bearings from world-leading manufacturers.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Roller Bearings Category -->
+                <div class="category-card" onclick="toggleProducts('rollerbearings')">
+                    <div class="category-icon">
+                        <i class="fas fa-dharmachakra"></i>
+                    </div>
+                    <h2>Roller Bearings</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">SKF</span>
+                        <span class="brand-tag">FAG</span>
+                        <span class="brand-tag">INA</span>
+                        <span class="brand-tag">TIMKEN</span>
+                    </div>
+                    <p>High-performance roller bearings including spherical, cylindrical, tapered, needle, and thrust roller bearings for heavy-duty industrial applications.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Mounted Bearings Category -->
+                <div class="category-card" onclick="toggleProducts('mountedbearings')">
+                    <div class="category-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <h2>Mounted Bearings</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">SKF</span>
+                        <span class="brand-tag">FAG</span>
+                        <span class="brand-tag">NSK</span>
+                    </div>
+                    <p>Complete mounted bearing units including pillow blocks, flange units, take-up units, and hanger bearings for easy installation and maintenance.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Electric Motors & Drives Category -->
+                <div class="category-card" onclick="toggleProducts('electricmotors')">
+                    <div class="category-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h2>Electric Motors & Drives</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">ABB</span>
+                        <span class="brand-tag">Alpha</span>
+                        <span class="exclusive-badge">Exclusive</span>
+                    </div>
+                    <p>Premium electric motors and drives including IE1 to IE5 efficiency ratings, 0.09kW to 355kW, cast iron and aluminium frame motors for all industrial applications.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Gearboxes Category -->
+                <div class="category-card" onclick="toggleProducts('gearboxes')">
+                    <div class="category-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h2>Gearboxes</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">i.Mak</span>
+                        <span class="brand-tag">Bauer</span>
+                        <span class="exclusive-badge">Exclusive</span>
+                    </div>
+                    <p>High-quality gearboxes including worm gearboxes, shaft mounted gearboxes, and industrial gear drives for reliable power transmission solutions.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Chains & Sprockets Category -->
+                <div class="category-card" onclick="toggleProducts('chainssprockets')">
+                    <div class="category-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h2>Chains & Sprockets</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">Kobo</span>
+                        <span class="brand-tag">Zexus</span>
+                        <span class="brand-tag">RCO</span>
+                        <span class="exclusive-badge">Exclusive</span>
+                    </div>
+                    <p>Industrial chains and sprockets including roller chains, leaf chains, and specialized chains for mining, sugar, agriculture, and heavy industrial applications.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Couplings Category -->
+                <div class="category-card" onclick="toggleProducts('couplings')">
+                    <div class="category-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <h2>Couplings</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">Rexnord</span>
+                        <span class="brand-tag">Jaure</span>
+                        <span class="exclusive-badge">Exclusive</span>
+                    </div>
+                    <p>Power transmission couplings including flexible couplings, gear couplings, grid couplings, and beam couplings for diverse industrial applications.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Belts & Pulleys Category -->
+                <div class="category-card" onclick="toggleProducts('beltspulleys')">
                     <div class="category-icon">
                         <i class="fas fa-circle-notch"></i>
                     </div>
-                    <h2>Bearings</h2>
-                    <p>Premium bearings from SKF, FAG, NSK, TIMKEN, DYZV and other leading manufacturers. Deep groove, spherical, tapered, cylindrical roller bearings and more.</p>
+                    <h2>Belts & Pulleys</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">Continental</span>
+                        <span class="brand-tag">Endura Hi-Tech</span>
+                        <span class="exclusive-badge">Exclusive</span>
+                    </div>
+                    <p>Premium belt drives and pulleys including V-belts, timing belts, synchronous belts, and pulley systems for mining, manufacturing, and industrial plants.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Seals Category -->
+                <div class="category-card" onclick="toggleProducts('seals')">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2>Industrial Seals</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">SKF</span>
+                        <span class="brand-tag">TIMKEN</span>
+                        <span class="brand-tag">Parker</span>
+                    </div>
+                    <p>Complete sealing solutions including rotary shaft seals, hydraulic seals, pneumatic seals, o-rings, gaskets, and mechanical seals from leading manufacturers.</p>
                     <button class="view-products-btn">View Products</button>
                 </div>
 
@@ -778,37 +1026,115 @@
                         <i class="fas fa-tractor"></i>
                     </div>
                     <h2>Agriculture</h2>
-                    <p>Comprehensive agriculture range including drive shafts, linkage components, and grass cutting equipment designed for South Africa's harsh farming conditions.</p>
+                    <div class="category-brands">
+                        <span class="brand-tag">Weasler</span>
+                        <span class="brand-tag">Neapco</span>
+                        <span class="brand-tag">Tisco</span>
+                    </div>
+                    <p>Specialized agricultural components including PTO shafts, linkage parts, harvesting equipment, tillage tools, and irrigation system components.</p>
                     <button class="view-products-btn">View Products</button>
                 </div>
 
-                <!-- Power Transmission Category -->
-                <div class="category-card" onclick="toggleProducts('powertransmission')">
+                <!-- Linear Motion Category -->
+                <div class="category-card" onclick="toggleProducts('linearmotion')">
                     <div class="category-icon">
-                        <i class="fas fa-cogs"></i>
+                        <i class="fas fa-arrows-alt-h"></i>
                     </div>
-                    <h2>Power Transmission</h2>
-                    <p>Industry's trusted partner for chain, sprockets, pulleys, V and wedge belts, couplings and taper-lock bushes for all power transmission needs.</p>
+                    <h2>Linear Motion</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">THK</span>
+                        <span class="brand-tag">HIWIN</span>
+                        <span class="brand-tag">IKO</span>
+                    </div>
+                    <p>Precision linear motion systems including linear bearings, rails, ball screws, actuators, and guideways for automation and precision applications.</p>
                     <button class="view-products-btn">View Products</button>
                 </div>
 
-                <!-- Seals Category -->
-                <div class="category-card" onclick="toggleProducts('seals')">
+                <!-- Lubricants & Tools Category -->
+                <div class="category-card" onclick="toggleProducts('lubricantstools')">
                     <div class="category-icon">
-                        <i class="fas fa-shield-alt"></i>
+                        <i class="fas fa-oil-can"></i>
                     </div>
-                    <h2>Seals</h2>
-                    <p>Complete range of rotary shaft seals, metric and imperial in Nitrile, Viton, Silicon and specialized rubber compounds, plus Torric seals and o-rings.</p>
+                    <h2>Lubricants & Tools</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">Rocol</span>
+                        <span class="brand-tag">Loctite</span>
+                        <span class="brand-tag">Harden</span>
+                        <span class="exclusive-badge">Exclusive</span>
+                    </div>
+                    <p>Premium lubricants, adhesives, hand tools, and industrial cleaning products including bearing greases, thread lockers, and maintenance tools.</p>
+                    <button class="view-products-btn">View Products</button>
+                </div>
+
+                <!-- Maintenance Products Category -->
+                <div class="category-card" onclick="toggleProducts('maintenance')">
+                    <div class="category-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h2>Maintenance Products</h2>
+                    <div class="category-brands">
+                        <span class="brand-tag">SKF</span>
+                        <span class="brand-tag">FAG</span>
+                        <span class="brand-tag">Citronol</span>
+                        <span class="exclusive-badge">Exclusive</span>
+                    </div>
+                    <p>Bearing maintenance tools, lubricants, pullers, mounting kits, condition monitoring equipment, and bearing heaters for proper maintenance.</p>
                     <button class="view-products-btn">View Products</button>
                 </div>
             </div>
 
-            <!-- Bearings Products Section -->
-            <div id="bearings-products" class="products-section">
-                <h2>Premium Bearings Collection</h2>
-                <div class="products-grid">
-                    <!-- SKF Bearings -->
-                    <div class="product-card">
+            <!-- Featured Brands Section -->
+            <div id="brands" class="featured-brands">
+                <h2 style="text-align: center; color: var(--primary); margin-bottom: 1rem;">Featured Brands</h2>
+                <div class="brands-grid">
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-industry"></i></div>
+                        <div class="brand-name">SKF</div>
+                    </div>
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-cog"></i></div>
+                        <div class="brand-name">FAG/INA</div>
+                    </div>
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-bolt"></i></div>
+                        <div class="brand-name">ABB</div>
+                    </div>
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-cogs"></i></div>
+                        <div class="brand-name">i.Mak</div>
+                    </div>
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-link"></i></div>
+                        <div class="brand-name">Rexnord</div>
+                    </div>
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-circle-notch"></i></div>
+                        <div class="brand-name">Continental</div>
+                    </div>
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-shield-alt"></i></div>
+                        <div class="brand-name">TIMKEN</div>
+                    </div>
+                    <div class="brand-item">
+                        <div class="brand-logo"><i class="fas fa-oil-can"></i></div>
+                        <div class="brand-name">Rocol</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ball Bearings Products Section -->
+            <div id="ballbearings-products" class="products-section">
+                <h2>Ball Bearings Collection</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterProducts('all', 'ballbearings')">All</div>
+                    <div class="filter-tab" onclick="filterProducts('deepgroove', 'ballbearings')">Deep Groove</div>
+                    <div class="filter-tab" onclick="filterProducts('angular', 'ballbearings')">Angular Contact</div>
+                    <div class="filter-tab" onclick="filterProducts('selfaligning', 'ballbearings')">Self-Aligning</div>
+                    <div class="filter-tab" onclick="filterProducts('thrust', 'ballbearings')">Thrust</div>
+                </div>
+                <div class="products-grid" id="ballbearings-grid">
+                    <!-- Deep Groove Ball Bearings -->
+                    <div class="product-card" data-type="deepgroove">
                         <div class="manufacturer-badge">SKF</div>
                         <div class="product-code">SKF-6204-2RS</div>
                         <div class="product-name">Deep Groove Ball Bearing</div>
@@ -817,331 +1143,597 @@
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
+                    <div class="product-card" data-type="deepgroove">
                         <div class="manufacturer-badge">SKF</div>
-                        <div class="product-code">SKF-NU2208-ECP</div>
-                        <div class="product-name">Cylindrical Roller Bearing</div>
-                        <div class="product-specs">40x80x23mm, High Capacity, P6 Precision</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SKF-NU2208-ECP', 'Cylindrical Roller Bearing', 'SKF')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">SKF</div>
-                        <div class="product-code">SKF-22210-E</div>
-                        <div class="product-name">Spherical Roller Bearing</div>
-                        <div class="product-specs">50x90x23mm, Self-Aligning, C3 Clearance</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SKF-22210-E', 'Spherical Roller Bearing', 'SKF')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    
-                    <!-- FAG Bearings -->
-                    <div class="product-card">
-                        <div class="manufacturer-badge">FAG</div>
-                        <div class="product-code">FAG-6305-2RSR</div>
+                        <div class="product-code">SKF-6305-2RS1</div>
                         <div class="product-name">Deep Groove Ball Bearing</div>
                         <div class="product-specs">25x62x17mm, Double Rubber Sealed, Standard Clearance</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('FAG-6305-2RSR', 'Deep Groove Ball Bearing', 'FAG')">
+                        <button class="add-to-cart-btn" onclick="addToCart('SKF-6305-2RS1', 'Deep Groove Ball Bearing', 'SKF')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
+                    <div class="product-card" data-type="deepgroove">
                         <div class="manufacturer-badge">FAG</div>
-                        <div class="product-code">FAG-32008-X</div>
-                        <div class="product-name">Tapered Roller Bearing</div>
-                        <div class="product-specs">40x68x19mm, Metric, Single Row, High Precision</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('FAG-32008-X', 'Tapered Roller Bearing', 'FAG')">
+                        <div class="product-code">FAG-6001-2RSR</div>
+                        <div class="product-name">Deep Groove Ball Bearing</div>
+                        <div class="product-specs">12x28x8mm, Double Rubber Sealed, High Precision</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('FAG-6001-2RSR', 'Deep Groove Ball Bearing', 'FAG')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
+                    <div class="product-card" data-type="deepgroove">
+                        <div class="manufacturer-badge">NSK</div>
+                        <div class="product-code">NSK-6203DDUC3</div>
+                        <div class="product-name">Deep Groove Ball Bearing</div>
+                        <div class="product-specs">17x40x12mm, Double Shielded, C3 Clearance</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('NSK-6203DDUC3', 'Deep Groove Ball Bearing', 'NSK')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Angular Contact Ball Bearings -->
+                    <div class="product-card" data-type="angular">
+                        <div class="manufacturer-badge">SKF</div>
+                        <div class="product-code">SKF-7208-BEP</div>
+                        <div class="product-name">Angular Contact Ball Bearing</div>
+                        <div class="product-specs">40x80x18mm, Single Row, 40° Contact Angle</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('SKF-7208-BEP', 'Angular Contact Ball Bearing', 'SKF')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="angular">
                         <div class="manufacturer-badge">FAG</div>
-                        <div class="product-code">FAG-NU310-E-TVP2</div>
-                        <div class="product-name">Cylindrical Roller Bearing</div>
-                        <div class="product-specs">50x110x27mm, P5 Precision, Brass Cage</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('FAG-NU310-E-TVP2', 'Cylindrical Roller Bearing', 'FAG')">
+                        <div class="product-code">FAG-7308-B-TVP</div>
+                        <div class="product-name">Angular Contact Ball Bearing</div>
+                        <div class="product-specs">40x90x23mm, Single Row, Universal Design</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('FAG-7308-B-TVP', 'Angular Contact Ball Bearing', 'FAG')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    
-                    <!-- NSK Bearings -->
-                    <div class="product-card">
+                    <div class="product-card" data-type="angular">
                         <div class="manufacturer-badge">NSK</div>
-                        <div class="product-code">NSK-6001-DDU</div>
-                        <div class="product-name">Deep Groove Ball Bearing</div>
-                        <div class="product-specs">12x28x8mm, Double Rubber Sealed, ABEC-3</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('NSK-6001-DDU', 'Deep Groove Ball Bearing', 'NSK')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">NSK</div>
-                        <div class="product-code">NSK-HR30208J</div>
-                        <div class="product-name">Tapered Roller Bearing</div>
-                        <div class="product-specs">40x80x18mm, Metric, High Load Capacity</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('NSK-HR30208J', 'Tapered Roller Bearing', 'NSK')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">NSK</div>
-                        <div class="product-code">NSK-22212EAKE4</div>
-                        <div class="product-name">Spherical Roller Bearing</div>
-                        <div class="product-specs">60x110x28mm, Tapered Bore, Vibrating Screen</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('NSK-22212EAKE4', 'Spherical Roller Bearing', 'NSK')">
+                        <div class="product-code">NSK-7005CTYNSULP4</div>
+                        <div class="product-name">Angular Contact Ball Bearing</div>
+                        <div class="product-specs">25x47x12mm, Super Precision, P4 Grade</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('NSK-7005CTYNSULP4', 'Angular Contact Ball Bearing', 'NSK')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
                     
-                    <!-- TIMKEN Bearings -->
-                    <div class="product-card">
-                        <div class="manufacturer-badge">TIMKEN</div>
-                        <div class="product-code">TIMKEN-30208</div>
-                        <div class="product-name">Tapered Roller Bearing</div>
-                        <div class="product-specs">40x80x18mm, Cup & Cone Assembly</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('TIMKEN-30208', 'Tapered Roller Bearing', 'TIMKEN')">
+                    <!-- Self-Aligning Ball Bearings -->
+                    <div class="product-card" data-type="selfaligning">
+                        <div class="manufacturer-badge">SKF</div>
+                        <div class="product-code">SKF-2208-EKTN9</div>
+                        <div class="product-name">Self-Aligning Ball Bearing</div>
+                        <div class="product-specs">40x80x23mm, Tapered Bore, Adapter Sleeve</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('SKF-2208-EKTN9', 'Self-Aligning Ball Bearing', 'SKF')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">TIMKEN</div>
-                        <div class="product-code">TIMKEN-32308</div>
-                        <div class="product-name">Tapered Roller Bearing</div>
-                        <div class="product-specs">40x90x23mm, Heavy Duty, High Precision</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('TIMKEN-32308', 'Tapered Roller Bearing', 'TIMKEN')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">TIMKEN</div>
-                        <div class="product-code">TIMKEN-95525</div>
-                        <div class="product-name">Spherical Roller Bearing</div>
-                        <div class="product-specs">25x52x18mm, High Speed, Sealed Design</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('TIMKEN-95525', 'Spherical Roller Bearing', 'TIMKEN')">
+                    <div class="product-card" data-type="selfaligning">
+                        <div class="manufacturer-badge">FAG</div>
+                        <div class="product-code">FAG-1208-TVH</div>
+                        <div class="product-name">Self-Aligning Ball Bearing</div>
+                        <div class="product-specs">40x80x18mm, Cylindrical Bore, Standard Design</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('FAG-1208-TVH', 'Self-Aligning Ball Bearing', 'FAG')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
                     
-                    <!-- DYZV Bearings -->
-                    <div class="product-card">
-                        <div class="manufacturer-badge">DYZV</div>
-                        <div class="product-code">DYZV-6204-2RS</div>
-                        <div class="product-name">Deep Groove Ball Bearing</div>
-                        <div class="product-specs">20x47x14mm, Double Rubber Sealed, C3 Clearance</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('DYZV-6204-2RS', 'Deep Groove Ball Bearing', 'DYZV')">
+                    <!-- Thrust Ball Bearings -->
+                    <div class="product-card" data-type="thrust">
+                        <div class="manufacturer-badge">SKF</div>
+                        <div class="product-code">SKF-51208</div>
+                        <div class="product-name">Thrust Ball Bearing</div>
+                        <div class="product-specs">40x68x19mm, Single Direction, Standard Design</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('SKF-51208', 'Thrust Ball Bearing', 'SKF')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">DYZV</div>
-                        <div class="product-code">DYZV-6305-2Z</div>
-                        <div class="product-name">Deep Groove Ball Bearing</div>
-                        <div class="product-specs">25x62x17mm, Double Metal Shielded</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('DYZV-6305-2Z', 'Deep Groove Ball Bearing', 'DYZV')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">DYZV</div>
-                        <div class="product-code">DYZV-NU2208-E</div>
-                        <div class="product-name">Cylindrical Roller Bearing</div>
-                        <div class="product-specs">40x80x23mm, High Capacity, ISO Grade P0</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('DYZV-NU2208-E', 'Cylindrical Roller Bearing', 'DYZV')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    
-                    <!-- KOYO Bearings -->
-                    <div class="product-card">
-                        <div class="manufacturer-badge">KOYO</div>
-                        <div class="product-code">KOYO-6204-2RU</div>
-                        <div class="product-name">Deep Groove Ball Bearing</div>
-                        <div class="product-specs">20x47x14mm, Double Rubber Sealed, High Speed</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('KOYO-6204-2RU', 'Deep Groove Ball Bearing', 'KOYO')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">KOYO</div>
-                        <div class="product-code">KOYO-30208JR</div>
-                        <div class="product-name">Tapered Roller Bearing</div>
-                        <div class="product-specs">40x80x18mm, Metric, J-Series</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('KOYO-30208JR', 'Tapered Roller Bearing', 'KOYO')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="manufacturer-badge">KOYO</div>
-                        <div class="product-code">KOYO-22212RHR</div>
-                        <div class="product-name">Spherical Roller Bearing</div>
-                        <div class="product-specs">60x110x28mm, Tapered Bore, High Capacity</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('KOYO-22212RHR', 'Spherical Roller Bearing', 'KOYO')">
+                    <div class="product-card" data-type="thrust">
+                        <div class="manufacturer-badge">FAG</div>
+                        <div class="product-code">FAG-51108</div>
+                        <div class="product-name">Thrust Ball Bearing</div>
+                        <div class="product-specs">40x60x13mm, Single Direction, High Precision</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('FAG-51108', 'Thrust Ball Bearing', 'FAG')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Agriculture Products Section -->
-            <div id="agriculture-products" class="products-section">
-                <h2>Agriculture Products</h2>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-code">AG-DS-1350</div>
-                        <div class="product-name">Agricultural Drive Shaft</div>
-                        <div class="product-specs">1350mm length, 6 spline, with safety guard</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('AG-DS-1350', 'Agricultural Drive Shaft', 'AGRICULTURE')">
+            <!-- Electric Motors & Drives Products Section -->
+            <div id="electricmotors-products" class="products-section">
+                <h2>Electric Motors & Drives Collection</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterProducts('all', 'electricmotors')">All</div>
+                    <div class="filter-tab" onclick="filterProducts('standard', 'electricmotors')">Standard Efficiency</div>
+                    <div class="filter-tab" onclick="filterProducts('premium', 'electricmotors')">Premium Efficiency</div>
+                    <div class="filter-tab" onclick="filterProducts('superpremium', 'electricmotors')">Super Premium</div>
+                </div>
+                <div class="products-grid" id="electricmotors-grid">
+                    <!-- Standard Efficiency Motors -->
+                    <div class="product-card" data-type="standard">
+                        <div class="manufacturer-badge">ABB</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ABB-M2AA090S2</div>
+                        <div class="product-name">Standard Efficiency Motor</div>
+                        <div class="product-specs">1.1kW, IE1, 1500RPM, B3 Foot Mounted, 240/400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ABB-M2AA090S2', 'Standard Efficiency Motor', 'ABB')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">AG-LL-CAT1</div>
-                        <div class="product-name">3-Point Linkage Lower Link</div>
-                        <div class="product-specs">Category 1, 750mm length, adjustable</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('AG-LL-CAT1', '3-Point Linkage Lower Link', 'AGRICULTURE')">
+                    <div class="product-card" data-type="standard">
+                        <div class="manufacturer-badge">Alpha</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ALPHA-90L-4</div>
+                        <div class="product-name">Standard Efficiency Motor</div>
+                        <div class="product-specs">1.5kW, IE1, 1500RPM, Cast Iron Frame, 400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ALPHA-90L-4', 'Standard Efficiency Motor', 'Alpha')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">AG-GC-180</div>
-                        <div class="product-name">Grass Cutting Blades</div>
-                        <div class="product-specs">180mm diameter, 3mm thick, hardened steel</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('AG-GC-180', 'Grass Cutting Blades', 'AGRICULTURE')">
+                    <div class="product-card" data-type="standard">
+                        <div class="manufacturer-badge">ABB</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ABB-M2AA100L2</div>
+                        <div class="product-name">Standard Efficiency Motor</div>
+                        <div class="product-specs">3.0kW, IE1, 1500RPM, B5 Flange Mounted, 400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ABB-M2AA100L2', 'Standard Efficiency Motor', 'ABB')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">AG-PTO-540</div>
-                        <div class="product-name">PTO Shaft Assembly</div>
-                        <div class="product-specs">540 RPM, 1-3/8" 6 spline, telescopic</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('AG-PTO-540', 'PTO Shaft Assembly', 'AGRICULTURE')">
+                    
+                    <!-- Premium Efficiency Motors -->
+                    <div class="product-card" data-type="premium">
+                        <div class="manufacturer-badge">ABB</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ABB-M3BP112M4</div>
+                        <div class="product-name">Premium Efficiency Motor</div>
+                        <div class="product-specs">4.0kW, IE3, 1500RPM, Aluminum Frame, 400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ABB-M3BP112M4', 'Premium Efficiency Motor', 'ABB')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">AG-HB-200</div>
-                        <div class="product-name">Hitch Ball Assembly</div>
-                        <div class="product-specs">50mm ball, Category 2, with lock pin</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('AG-HB-200', 'Hitch Ball Assembly', 'AGRICULTURE')">
+                    <div class="product-card" data-type="premium">
+                        <div class="manufacturer-badge">Alpha</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ALPHA-132M-4</div>
+                        <div class="product-name">Premium Efficiency Motor</div>
+                        <div class="product-specs">7.5kW, IE3, 1500RPM, Cast Iron Frame, 400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ALPHA-132M-4', 'Premium Efficiency Motor', 'Alpha')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">AG-TT-300</div>
-                        <div class="product-name">Top Link Assembly</div>
-                        <div class="product-specs">300-500mm adjustable, Category 1 & 2</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('AG-TT-300', 'Top Link Assembly', 'AGRICULTURE')">
+                    <div class="product-card" data-type="premium">
+                        <div class="manufacturer-badge">ABB</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ABB-M3BP160M4</div>
+                        <div class="product-name">Premium Efficiency Motor</div>
+                        <div class="product-specs">15kW, IE3, 1500RPM, Aluminum Frame, 400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ABB-M3BP160M4', 'Premium Efficiency Motor', 'ABB')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Super Premium Efficiency Motors -->
+                    <div class="product-card" data-type="superpremium">
+                        <div class="manufacturer-badge">ABB</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ABB-M3BP180M4</div>
+                        <div class="product-name">Super Premium Efficiency Motor</div>
+                        <div class="product-specs">22kW, IE4, 1500RPM, Aluminum Frame, 400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ABB-M3BP180M4', 'Super Premium Efficiency Motor', 'ABB')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="superpremium">
+                        <div class="manufacturer-badge">ABB</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ABB-M3BP200L4</div>
+                        <div class="product-name">Super Premium Efficiency Motor</div>
+                        <div class="product-specs">30kW, IE4, 1500RPM, Aluminum Frame, 400V</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ABB-M3BP200L4', 'Super Premium Efficiency Motor', 'ABB')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Power Transmission Products Section -->
-            <div id="powertransmission-products" class="products-section">
-                <h2>Power Transmission Products</h2>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-code">PT-40B-1</div>
+            <!-- Gearboxes Products Section -->
+            <div id="gearboxes-products" class="products-section">
+                <h2>Gearboxes Collection</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterProducts('all', 'gearboxes')">All</div>
+                    <div class="filter-tab" onclick="filterProducts('worm', 'gearboxes')">Worm Gearboxes</div>
+                    <div class="filter-tab" onclick="filterProducts('shaftmounted', 'gearboxes')">Shaft Mounted</div>
+                    <div class="filter-tab" onclick="filterProducts('industrial', 'gearboxes')">Industrial</div>
+                </div>
+                <div class="products-grid" id="gearboxes-grid">
+                    <!-- Worm Gearboxes -->
+                    <div class="product-card" data-type="worm">
+                        <div class="manufacturer-badge">i.Mak</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">IMAK-WRM63</div>
+                        <div class="product-name">Worm Gearbox</div>
+                        <div class="product-specs">63mm center distance, 1:30 ratio, B5 flange mounting</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('IMAK-WRM63', 'Worm Gearbox', 'i.Mak')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="worm">
+                        <div class="manufacturer-badge">i.Mak</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">IMAK-WRM80</div>
+                        <div class="product-name">Worm Gearbox</div>
+                        <div class="product-specs">80mm center distance, 1:40 ratio, B14 flange mounting</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('IMAK-WRM80', 'Worm Gearbox', 'i.Mak')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="worm">
+                        <div class="manufacturer-badge">Bauer</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">BAUER-GF037</div>
+                        <div class="product-name">Worm Gearbox</div>
+                        <div class="product-specs">37mm center distance, 1:20 ratio, foot mounted</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('BAUER-GF037', 'Worm Gearbox', 'Bauer')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Shaft Mounted Gearboxes -->
+                    <div class="product-card" data-type="shaftmounted">
+                        <div class="manufacturer-badge">i.Mak</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">IMAK-SMR63</div>
+                        <div class="product-name">Shaft Mounted Gearbox</div>
+                        <div class="product-specs">63mm center distance, 1:25 ratio, direct shaft mounting</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('IMAK-SMR63', 'Shaft Mounted Gearbox', 'i.Mak')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="shaftmounted">
+                        <div class="manufacturer-badge">i.Mak</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">IMAK-SMR80</div>
+                        <div class="product-name">Shaft Mounted Gearbox</div>
+                        <div class="product-specs">80mm center distance, 1:30 ratio, direct shaft mounting</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('IMAK-SMR80', 'Shaft Mounted Gearbox', 'i.Mak')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Industrial Gearboxes -->
+                    <div class="product-card" data-type="industrial">
+                        <div class="manufacturer-badge">Bauer</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">BAUER-BS071</div>
+                        <div class="product-name">Industrial Gearbox</div>
+                        <div class="product-specs">71mm frame size, 1:50 ratio, helical bevel design</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('BAUER-BS071', 'Industrial Gearbox', 'Bauer')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="industrial">
+                        <div class="manufacturer-badge">i.Mak</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">IMAK-IG100</div>
+                        <div class="product-name">Industrial Gearbox</div>
+                        <div class="product-specs">100mm frame size, 1:60 ratio, parallel shaft design</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('IMAK-IG100', 'Industrial Gearbox', 'i.Mak')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chains & Sprockets Products Section -->
+            <div id="chainssprockets-products" class="products-section">
+                <h2>Chains & Sprockets Collection</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterProducts('all', 'chainssprockets')">All</div>
+                    <div class="filter-tab" onclick="filterProducts('rollerchain', 'chainssprockets')">Roller Chain</div>
+                    <div class="filter-tab" onclick="filterProducts('leafchain', 'chainssprockets')">Leaf Chain</div>
+                    <div class="filter-tab" onclick="filterProducts('sprockets', 'chainssprockets')">Sprockets</div>
+                </div>
+                <div class="products-grid" id="chainssprockets-grid">
+                    <!-- Roller Chain -->
+                    <div class="product-card" data-type="rollerchain">
+                        <div class="manufacturer-badge">Kobo</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">KOBO-40B-1</div>
                         <div class="product-name">Roller Chain</div>
                         <div class="product-specs">40B-1, 1/2" pitch, 10ft length, carbon steel</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('PT-40B-1', 'Roller Chain', 'POWER TRANS')">
+                        <button class="add-to-cart-btn" onclick="addToCart('KOBO-40B-1', 'Roller Chain', 'Kobo')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">PT-SP-18T</div>
+                    <div class="product-card" data-type="rollerchain">
+                        <div class="manufacturer-badge">Zexus</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ZEXUS-50H</div>
+                        <div class="product-name">Heavy Duty Roller Chain</div>
+                        <div class="product-specs">50H, 5/8" pitch, 10ft length, heat treated</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ZEXUS-50H', 'Heavy Duty Roller Chain', 'Zexus')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="rollerchain">
+                        <div class="manufacturer-badge">RCO</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">RCO-60B-1</div>
+                        <div class="product-name">Roller Chain Opti</div>
+                        <div class="product-specs">60B-1, 3/4" pitch, 10ft length, premium quality</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('RCO-60B-1', 'Roller Chain Opti', 'RCO')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Leaf Chain -->
+                    <div class="product-card" data-type="leafchain">
+                        <div class="manufacturer-badge">Kobo</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">KOBO-BLL24</div>
+                        <div class="product-name">Leaf Chain</div>
+                        <div class="product-specs">BL24, 3/8" pitch, for lifting applications</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('KOBO-BLL24', 'Leaf Chain', 'Kobo')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="leafchain">
+                        <div class="manufacturer-badge">Zexus</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ZEXUS-AL4</div>
+                        <div class="product-name">Leaf Chain</div>
+                        <div class="product-specs">AL4, 1/2" pitch, heavy duty lifting</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ZEXUS-AL4', 'Leaf Chain', 'Zexus')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Sprockets -->
+                    <div class="product-card" data-type="sprockets">
+                        <div class="manufacturer-badge">Kobo</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">KOBO-18T-40B</div>
                         <div class="product-name">Chain Sprocket</div>
                         <div class="product-specs">18 teeth, 40B-1, taper lock bush, cast iron</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('PT-SP-18T', 'Chain Sprocket', 'POWER TRANS')">
+                        <button class="add-to-cart-btn" onclick="addToCart('KOBO-18T-40B', 'Chain Sprocket', 'Kobo')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">PT-VP-A</div>
-                        <div class="product-name">V-Belt Pulley</div>
-                        <div class="product-specs">A section, 100mm diameter, 1 groove, cast iron</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('PT-VP-A', 'V-Belt Pulley', 'POWER TRANS')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-code">PT-VB-A45</div>
-                        <div class="product-name">Classical V-Belt</div>
-                        <div class="product-specs">A45, 45" outside length, wrapped construction</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('PT-VB-A45', 'Classical V-Belt', 'POWER TRANS')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-code">PT-TC-1108</div>
-                        <div class="product-name">Taper Lock Bush</div>
-                        <div class="product-specs">1108, 25mm bore, steel, grub screw locking</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('PT-TC-1108', 'Taper Lock Bush', 'POWER TRANS')">
-                            <i class="fas fa-plus"></i> Add to Quote
-                        </button>
-                    </div>
-                    <div class="product-card">
-                        <div class="product-code">PT-FC-100</div>
-                        <div class="product-name">Flexible Coupling</div>
-                        <div class="product-specs">100mm diameter, 25mm bore, rubber element</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('PT-FC-100', 'Flexible Coupling', 'POWER TRANS')">
+                    <div class="product-card" data-type="sprockets">
+                        <div class="manufacturer-badge">Zexus</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ZEXUS-25T-50H</div>
+                        <div class="product-name">Heavy Duty Sprocket</div>
+                        <div class="product-specs">25 teeth, 50H, taper lock bush, hardened steel</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ZEXUS-25T-50H', 'Heavy Duty Sprocket', 'Zexus')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Seals Products Section -->
-            <div id="seals-products" class="products-section">
-                <h2>Seals Products</h2>
-                <div class="products-grid">
-                    <div class="product-card">
-                        <div class="product-code">SEAL-RS-2547</div>
-                        <div class="product-name">Rotary Shaft Seal</div>
-                        <div class="product-specs">25x47x7mm, Nitrile rubber, single lip</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SEAL-RS-2547', 'Rotary Shaft Seal', 'SEALS')">
+            <!-- Couplings Products Section -->
+            <div id="couplings-products" class="products-section">
+                <h2>Couplings Collection</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterProducts('all', 'couplings')">All</div>
+                    <div class="filter-tab" onclick="filterProducts('flexible', 'couplings')">Flexible</div>
+                    <div class="filter-tab" onclick="filterProducts('gear', 'couplings')">Gear</div>
+                    <div class="filter-tab" onclick="filterProducts('grid', 'couplings')">Grid</div>
+                </div>
+                <div class="products-grid" id="couplings-grid">
+                    <!-- Flexible Couplings -->
+                    <div class="product-card" data-type="flexible">
+                        <div class="manufacturer-badge">Rexnord</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">REXNORD-L100</div>
+                        <div class="product-name">Jaw Coupling</div>
+                        <div class="product-specs">100mm diameter, 25mm bore, rubber spider</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('REXNORD-L100', 'Jaw Coupling', 'Rexnord')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">SEAL-RS-3562</div>
-                        <div class="product-name">Rotary Shaft Seal</div>
-                        <div class="product-specs">35x62x8mm, Viton rubber, double lip</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SEAL-RS-3562', 'Rotary Shaft Seal', 'SEALS')">
+                    <div class="product-card" data-type="flexible">
+                        <div class="manufacturer-badge">Jaure</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">JAURE-FLEX50</div>
+                        <div class="product-name">Flexible Coupling</div>
+                        <div class="product-specs">50mm diameter, 15mm bore, elastomer element</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('JAURE-FLEX50', 'Flexible Coupling', 'Jaure')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">SEAL-OR-32</div>
-                        <div class="product-name">O-Ring</div>
-                        <div class="product-specs">32mm ID, 2mm cross-section, Nitrile 70 Shore</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SEAL-OR-32', 'O-Ring', 'SEALS')">
+                    
+                    <!-- Gear Couplings -->
+                    <div class="product-card" data-type="gear">
+                        <div class="manufacturer-badge">Rexnord</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">REXNORD-GC1000</div>
+                        <div class="product-name">Gear Coupling</div>
+                        <div class="product-specs">1000 series, 25mm bore, continuous lubrication</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('REXNORD-GC1000', 'Gear Coupling', 'Rexnord')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">SEAL-TR-4055</div>
-                        <div class="product-name">Torric Seal</div>
-                        <div class="product-specs">40x55x5mm, Nitrile, for hydraulic applications</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SEAL-TR-4055', 'Torric Seal', 'SEALS')">
+                    <div class="product-card" data-type="gear">
+                        <div class="manufacturer-badge">Jaure</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">JAURE-GEAR75</div>
+                        <div class="product-name">Gear Coupling</div>
+                        <div class="product-specs">75mm diameter, 20mm bore, crowned teeth</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('JAURE-GEAR75', 'Gear Coupling', 'Jaure')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">SEAL-RS-5072</div>
-                        <div class="product-name">Rotary Shaft Seal</div>
-                        <div class="product-specs">50x72x10mm, Silicon rubber, high temperature</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SEAL-RS-5072', 'Rotary Shaft Seal', 'SEALS')">
+                    
+                    <!-- Grid Couplings -->
+                    <div class="product-card" data-type="grid">
+                        <div class="manufacturer-badge">Rexnord</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">REXNORD-GRID1010</div>
+                        <div class="product-name">Grid Coupling</div>
+                        <div class="product-specs">1010 size, 25mm bore, steel grid</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('REXNORD-GRID1010', 'Grid Coupling', 'Rexnord')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
-                    <div class="product-card">
-                        <div class="product-code">SEAL-OR-CORD</div>
-                        <div class="product-name">O-Ring Cord</div>
-                        <div class="product-specs">3mm diameter, Nitrile, per meter</div>
-                        <button class="add-to-cart-btn" onclick="addToCart('SEAL-OR-CORD', 'O-Ring Cord', 'SEALS')">
+                </div>
+            </div>
+
+            <!-- Belts & Pulleys Products Section -->
+            <div id="beltspulleys-products" class="products-section">
+                <h2>Belts & Pulleys Collection</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterProducts('all', 'beltspulleys')">All</div>
+                    <div class="filter-tab" onclick="filterProducts('vbelts', 'beltspulleys')">V-Belts</div>
+                    <div class="filter-tab" onclick="filterProducts('timingbelts', 'beltspulleys')">Timing Belts</div>
+                    <div class="filter-tab" onclick="filterProducts('pulleys', 'beltspulleys')">Pulleys</div>
+                </div>
+                <div class="products-grid" id="beltspulleys-grid">
+                    <!-- V-Belts -->
+                    <div class="product-card" data-type="vbelts">
+                        <div class="manufacturer-badge">Continental</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">CONTI-A45</div>
+                        <div class="product-name">Classical V-Belt</div>
+                        <div class="product-specs">A45, 45" outside length, wrapped construction</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('CONTI-A45', 'Classical V-Belt', 'Continental')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="vbelts">
+                        <div class="manufacturer-badge">Endura Hi-Tech</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ENDURA-5VX850</div>
+                        <div class="product-name">Narrow V-Belt</div>
+                        <div class="product-specs">5VX850, 85" outside length, cogged construction</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ENDURA-5VX850', 'Narrow V-Belt', 'Endura Hi-Tech')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Timing Belts -->
+                    <div class="product-card" data-type="timingbelts">
+                        <div class="manufacturer-badge">Continental</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">CONTI-8M-480</div>
+                        <div class="product-name">Timing Belt</div>
+                        <div class="product-specs">8M pitch, 480mm length, 30mm width</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('CONTI-8M-480', 'Timing Belt', 'Continental')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="timingbelts">
+                        <div class="manufacturer-badge">Endura Hi-Tech</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ENDURA-5M-300</div>
+                        <div class="product-name">Timing Belt</div>
+                        <div class="product-specs">5M pitch, 300mm length, 20mm width</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ENDURA-5M-300', 'Timing Belt', 'Endura Hi-Tech')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Pulleys -->
+                    <div class="product-card" data-type="pulleys">
+                        <div class="manufacturer-badge">Continental</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">CONTI-VP-A100</div>
+                        <div class="product-name">V-Belt Pulley</div>
+                        <div class="product-specs">A section, 100mm diameter, 1 groove, cast iron</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('CONTI-VP-A100', 'V-Belt Pulley', 'Continental')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="pulleys">
+                        <div class="manufacturer-badge">Endura Hi-Tech</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ENDURA-TP-8M30T</div>
+                        <div class="product-name">Timing Pulley</div>
+                        <div class="product-specs">8M pitch, 30 teeth, 30mm width, aluminum</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ENDURA-TP-8M30T', 'Timing Pulley', 'Endura Hi-Tech')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lubricants & Tools Products Section -->
+            <div id="lubricantstools-products" class="products-section">
+                <h2>Lubricants & Tools Collection</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" onclick="filterProducts('all', 'lubricantstools')">All</div>
+                    <div class="filter-tab" onclick="filterProducts('lubricants', 'lubricantstools')">Lubricants</div>
+                    <div class="filter-tab" onclick="filterProducts('adhesives', 'lubricantstools')">Adhesives</div>
+                    <div class="filter-tab" onclick="filterProducts('tools', 'lubricantstools')">Tools</div>
+                </div>
+                <div class="products-grid" id="lubricantstools-grid">
+                    <!-- Lubricants -->
+                    <div class="product-card" data-type="lubricants">
+                        <div class="manufacturer-badge">Rocol</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ROCOL-SAPPHIRE2</div>
+                        <div class="product-name">Bearing Grease</div>
+                        <div class="product-specs">Sapphire 2, Multi-purpose, NLGI 2, 400g cartridge</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ROCOL-SAPPHIRE2', 'Bearing Grease', 'Rocol')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="lubricants">
+                        <div class="manufacturer-badge">Rocol</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">ROCOL-FOODLUBE</div>
+                        <div class="product-name">Food Grade Lubricant</div>
+                        <div class="product-specs">Food Grade Spray, NSF H1 registered, 400ml</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('ROCOL-FOODLUBE', 'Food Grade Lubricant', 'Rocol')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Adhesives -->
+                    <div class="product-card" data-type="adhesives">
+                        <div class="manufacturer-badge">Loctite</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">LOCTITE-243</div>
+                        <div class="product-name">Thread Locking Adhesive</div>
+                        <div class="product-specs">Medium strength, 50ml bottle, blue</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('LOCTITE-243', 'Thread Locking Adhesive', 'Loctite')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="adhesives">
+                        <div class="manufacturer-badge">Loctite</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">LOCTITE-638</div>
+                        <div class="product-name">Retaining Compound</div>
+                        <div class="product-specs">High strength, 250ml bottle, green</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('LOCTITE-638', 'Retaining Compound', 'Loctite')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    
+                    <!-- Tools -->
+                    <div class="product-card" data-type="tools">
+                        <div class="manufacturer-badge">Harden</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">HARDEN-TOOLKIT-100</div>
+                        <div class="product-name">Bearing Maintenance Tool Kit</div>
+                        <div class="product-specs">100 piece set, including pullers, mounting tools</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('HARDEN-TOOLKIT-100', 'Bearing Maintenance Tool Kit', 'Harden')">
+                            <i class="fas fa-plus"></i> Add to Quote
+                        </button>
+                    </div>
+                    <div class="product-card" data-type="tools">
+                        <div class="manufacturer-badge">Harden</div>
+                        <div class="exclusive-badge">Exclusive</div>
+                        <div class="product-code">HARDEN-PULLER-SET</div>
+                        <div class="product-name">Hydraulic Puller Set</div>
+                        <div class="product-specs">3-jaw puller, 10 ton capacity, complete set</div>
+                        <button class="add-to-cart-btn" onclick="addToCart('HARDEN-PULLER-SET', 'Hydraulic Puller Set', 'Harden')">
                             <i class="fas fa-plus"></i> Add to Quote
                         </button>
                     </div>
@@ -1153,9 +1745,9 @@
                 <div class="about-content">
                     <div class="about-text">
                         <h2>About Precision Motion</h2>
-                        <p>Established in 2010, Precision Motion has become South Africa's leading supplier of bearings, gearboxes, and industrial components. We pride ourselves on providing high-quality products from world-renowned manufacturers including SKF, FAG, NSK, TIMKEN, and DYZV.</p>
-                        <p>Our extensive inventory covers a comprehensive range of industrial components, and we serve various industries including manufacturing, agriculture, mining, and automotive sectors across South Africa.</p>
-                        <p>With our commitment to quality and reliability, Precision Motion has built a reputation as the trusted partner for businesses seeking dependable industrial components and exceptional service.</p>
+                        <p>Established in 2010, Precision Motion has become South Africa's leading supplier of bearings, power transmission components, and industrial equipment. Through our strategic partnership with Bearings International, we offer an unparalleled range of products from world-renowned manufacturers.</p>
+                        <p>Our extensive inventory includes exclusive brands such as ABB and Alpha electric motors, i.Mak and Bauer gearboxes, Kobo, Zexus, and RCO chains, Rexnord and Jaure couplings, Continental and Endura Hi-Tech belts, Rocol lubricants, Loctite adhesives, and Harden tools.</p>
+                        <p>With our commitment to quality, reliability, and exceptional customer service, Precision Motion has built a reputation as the trusted partner for businesses seeking dependable industrial components and technical expertise across South Africa and neighboring countries.</p>
                     </div>
                     <div class="contact-info">
                         <h3>Our Location</h3>
@@ -1388,6 +1980,26 @@
 
         function closeQuoteModal() {
             document.getElementById('quoteModal').style.display = 'none';
+        }
+
+        // Filter products function
+        function filterProducts(type, category) {
+            const grid = document.getElementById(category + '-grid');
+            const products = grid.querySelectorAll('.product-card');
+            const tabs = grid.parentElement.querySelectorAll('.filter-tab');
+            
+            // Update active tab
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter products
+            products.forEach(product => {
+                if (type === 'all' || product.dataset.type === type) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
         }
 
         // Toggle product sections
